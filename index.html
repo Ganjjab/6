@@ -1,0 +1,116 @@
+<html>
+<head>
+    <meta name="author" content="Золотарев Александр Евгеньевич">
+    <meta name="keywords" content="лабораторная, работа, DOM, JavaScript">
+    <meta name="description" content="Мой первый простой сайт - Главная">
+    <meta http-equiv="content-type" content="text/html;">
+    <title>Главная страница</title>
+    
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        #modal {
+            background-color: rgba(255,120,120,0.5);
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            z-index: 1000;
+        }
+        #modal form {
+            margin: 100px auto 0px;
+            padding: 20px;
+            width: 300px;
+            background: #609;
+            text-align: center;
+            border-radius: 10px;
+            color: white;
+        }
+        .button {
+            width: 100px;
+            text-align: center;
+            padding: 5px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        select, input {
+            margin: 5px;
+            padding: 5px;
+        }
+        ul, ol {
+            display: inline-block;
+            text-align: left;
+        }
+    </style>
+    
+    <script>
+        function colors() {
+            var color = document.getElementsByName('D1')[0];
+            document.body.style.backgroundColor = color.value;
+            var opt = document.getElementsByTagName('option');
+            var text = opt[color.selectedIndex].innerHTML;
+            var h3 = document.getElementsByTagName('h3')[0];
+            h3.innerHTML = 'Текущий цвет - ' + text;
+        }
+        
+        function register() {
+            var modal = document.getElementById('modal');
+            modal.style.display = 'block';
+        }
+        
+        function post() {
+            var modal = document.getElementById('modal');
+            var login = document.form1.login.value;
+            var email = document.form1.email.value;
+            if (login && email) {
+                alert('Регистрация: ' + login + '\nEmail: ' + email);
+            }
+            modal.style.display = 'none';
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Главная страница</h1>
+    <p><strong>Студент:</strong> Золотарев Александр Евгеньевич</p>
+    <p><strong>Группа:</strong> ИВТ-25</p>
+    
+    <h3>Текущий цвет - красный</h3>
+    <select name="D1" onchange="colors()">
+        <option value="#FFAAA4" selected>красный</option>
+        <option value="#82FFA2">зеленый</option>
+        <option value="#91C8FF">голубой</option>
+        <option value="#FFFF99">желтый</option>
+    </select>
+    
+    <h2>Навигация</h2>
+    <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="dom.html">Работа с DOM </a></li>
+        <li><a href="spoyler.html">Спойлер </a></li>
+        <li><a href="table.html">Таблица </a></li>
+    </ul>
+    
+    <h2>Регистрация</h2>
+    <input type="button" class="button" value="Регистрация" onclick="register()">
+    
+    <hr>
+    <p>&copy; Золотарев Александр Евгеньевич</p>
+    
+    <div id="modal">
+        <form name="form1" action="" method="get">
+            <table border="0" width="100%">
+                <tr><td>Логин:</td><td><input name="login" type="text"></td></tr>
+                <tr><td>Пароль:</td><td><input name="pwd" type="password"></td></tr>
+                <tr><td>e-mail:</td><td><input name="email" type="text"></td></tr>
+                <tr><td colspan="2"><input type="button" class="button" onclick="post()" value="Записать"></td></tr>
+            </table>
+        </form>
+    </div>
+
+</body>
+</html>
